@@ -19,7 +19,8 @@ US = {"t": "간밤의 미국 증시", "asof": "12.2 현지 마감", "rows": [
 ISSUES = [
     ("반도체 수출 규제 불확실성", "젠슨 황 엔비디아 CEO 의회 청문회를 앞두고 대중국 규제 우려 → AI·반도체주 약세"),
     ("미 국채금리·유가 동반 상승", "미 10년물 5.075%(2주 만의 최고) · 브렌트유 95.43달러 · 중동 긴장"),
-    ("기술주 약세, 방어주 강세", "헬스케어·금융주가 버티며 다우는 상승 · S&P500은 보합권"),
+    ("기술주 약세, 방어주 강세", "헬스케어·금융주가 버티며 다우는 상승"),
+    ("수출 역대 최대 → 환율 하락", "11월 수출 1,216억 달러 · 환율 2년 2개월 만 최저"),
 ]
 CHIPS = {"t": "반도체", "asof": "12.2 현지", "rows": [
     ("필라델피아 반도체지수", "9,626.80", "−2.59%"),
@@ -33,7 +34,7 @@ ETF = {"t": "ETF로 보는 차이", "asof": "12.2 현지", "rows": [
     ("S&P500 따라가는 ETF", "지수와 거의 같이", "≈ −0.04%"),
     ("반도체지수", "기초 지수", "−2.59%"),
     ("SOXL (반도체 3배)", "42.10달러", "−7.82%"),
-], "tip": "==3배 ETF는 손실도 약 3배==. 자세한 건 2장에서."}
+], "tip": "==3배 ETF는 손실도 약 3배==. 자세한 건 3장에서."}
 KRN = {"t": "간밤 한국 관련 지표", "asof": "", "rows": [
     ("코스피200 야간선물", "", ""),
     ("SK하이닉스 미국 예탁증서", "131.38달러", "−1.94%"),
@@ -69,10 +70,6 @@ DEEP = [  # 3장: (제목, 무슨 일?, 왜 시장이 반응?, 초보 체크)
      "나스닥 −0.45%, 다우 +0.63%. 헬스케어·금융주 강세, 다우는 7거래일 연속 상승.",
      "금리가 오를 땐 먼 미래 이익보다 ==지금 버는 업종==이 상대적으로 선호되기 쉽습니다.",
      "지수 하나만 보면 놓쳐요. 3대 지수를 나란히 보는 이유예요."),
-    ("국내: 수출 역대 최대 → 환율 하락",
-     "11월 수출 1,216억 달러로 월 기준 역대 최대. 원·달러는 장중 1,318.5원, 2년 2개월 만의 최저.",
-     "수출로 ==달러가 많이 들어오면== 달러 값은 내려가는 쪽으로 작용합니다.",
-     "환율 숫자가 내려가면 원화가 강해진 것. 거꾸로 읽기 쉬운 숫자예요."),
 ]
 BASICS = [  # 4장: 처음부터 알아야 할 기본기 (제목, 풀이)
     ("지수는 ‘시장 성적표’", "코스피는 한국 대표 회사들을 한 바구니에 담아 평균 낸 점수. 한 종목이 아니라 시장 전체의 기분을 봅니다."),
@@ -83,13 +80,13 @@ BASICS = [  # 4장: 처음부터 알아야 할 기본기 (제목, 풀이)
     ("뉴스는 ‘이유’, 숫자는 ‘결과’", "오늘 숫자 옆에 ‘왜’를 한 줄 적는 습관. 이게 쌓이면 남의 말에 덜 흔들립니다."),
 ]
 CLOSING = "시장을 매일 보는 목적은 내일을 맞히는 게 아니라,\n==내 돈이 지금 어떤 바람을 맞고 있는지== 아는 것입니다."
-SRC = "출처: 아시아경제·파이낸셜뉴스·글로벌이코노믹(국내 12.3) · 뉴스핌·서울신문·파이낸셜뉴스·센머니(뉴욕 12.2 마감). ‘확인 중’은 수치 확인 전이라 비운 칸."
-NOTE = "공부용 일반 정보이며 특정 종목·ETF의 매수·매도 권유가 아닙니다. 과거 수치는 미래 결과를 보장하지 않습니다."
+SRC = "출처: 아시아경제·파이낸셜뉴스·글로벌이코노믹(국내) · 뉴스핌·서울신문·센머니(뉴욕 마감)"
+NOTE = "공부용 일반 정보 · 매수·매도 권유 아님 · 과거 수치는 미래를 보장하지 않음"
 # ══════════════════════════════════════════════════════════
 
 import html, re
 FONT = (Path(__file__).resolve().parents[4] / "tools/fonts").as_uri()
-W, H, N = 1080, 1440, 4
+W, H, N = 1080, 1440, 5
 
 
 def fmt(s):
@@ -112,59 +109,63 @@ body{{background:#333;font-family:NK;color:var(--tx);word-break:keep-all}}
 .card{{width:{W}px;height:{H}px;position:relative;overflow:hidden;background:var(--bg);padding:40px 40px 0}}
 .card::before{{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(62,224,181,.16),transparent 65%)}}
 .hd{{position:relative;display:flex;justify-content:space-between;align-items:flex-end}}
-.pill{{display:inline-block;border:1.5px solid var(--mint);color:var(--mint);padding:5px 14px;border-radius:30px;font-size:16px;font-weight:700;letter-spacing:.08em}}
-.hd h1{{font-size:46px;font-weight:900;letter-spacing:-.04em;margin-top:12px;line-height:1.12}}
-.hd .pg{{font-size:17px;font-weight:700;color:var(--mu);letter-spacing:.1em}}
+.pill{{display:inline-block;border:1.5px solid var(--mint);color:var(--mint);padding:6px 16px;border-radius:30px;font-size:21px;font-weight:700;letter-spacing:.08em}}
+.hd h1{{font-size:54px;font-weight:900;letter-spacing:-.04em;margin-top:12px;line-height:1.12}}
+.hd .pg{{font-size:22px;font-weight:700;color:var(--mu);letter-spacing:.1em}}
 .hl{{color:var(--mint)}}
-.g2{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}}
-.p{{background:var(--pn);border:1px solid var(--line);border-radius:18px;padding:16px 20px 14px;display:flex;flex-direction:column}}
-.lab{{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900;margin-bottom:2px}}
-.lab::before{{content:"";width:6px;height:20px;background:var(--mint);border-radius:3px;margin-right:10px}}
+.stack>*{{margin-top:16px}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.two .p{{padding:22px 22px 20px}}
+.two .row .n{{font-size:23px}}.two .big .row .v,.two .row .v{{font-size:36px}}.two .chg{{font-size:24px;min-width:0}}
+.two .row{{flex-wrap:wrap;gap:0 12px}}.two .row .n{{flex-basis:100%}}.two .row .v{{flex:1}}
+.p{{background:var(--pn);border:1px solid var(--line);border-radius:22px;padding:24px 30px 22px;display:flex;flex-direction:column}}
+.lab{{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:900;margin-bottom:4px}}
+.lab::before{{content:"";width:7px;height:28px;background:var(--mint);border-radius:3px;margin-right:10px}}
 .lab b{{flex:1}}
-.lab span{{font-size:14px;font-weight:700;color:var(--mu)}}
-.row{{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}}
-.row .n{{font-size:17px;font-weight:700;color:var(--mu);flex:1}}
-.row .v{{font-size:22px;font-weight:900;letter-spacing:-.01em}}
-.row .v.na{{font-size:15px;color:#5D7290;font-weight:700}}
-.big .row .v{{font-size:30px}}
-.chg{{font-size:18px;font-weight:900;min-width:80px;text-align:right}}.up{{color:var(--up)}}.dn{{color:var(--dn)}}
-.s{{font-size:14px;color:var(--mu);font-weight:700;margin-top:6px}}
-.tip{{margin-top:auto;padding-top:8px}}
-.tip div{{background:var(--pn2);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.45;font-weight:700;color:#DCE5F0}}
-.tip b{{background:var(--mint);color:var(--bg);font-size:12px;padding:2px 7px;border-radius:20px;margin-right:6px;vertical-align:2px}}
-.iss{{margin-top:12px}}
-.it{{display:grid;grid-template-columns:34px 1fr;gap:0 10px;padding:6px 0;border-bottom:1px solid var(--line)}}
+.lab span{{font-size:20px;font-weight:700;color:var(--mu)}}
+.row{{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:7px 0}}
+.row .n{{font-size:26px;font-weight:700;color:var(--mu);flex:1}}
+.row .v{{font-size:34px;font-weight:900;letter-spacing:-.01em}}
+.row .v.na{{font-size:22px;color:#5D7290;font-weight:700}}
+.big .row .v{{font-size:42px}}
+.chg{{font-size:28px;font-weight:900;min-width:120px;text-align:right}}.up{{color:var(--up)}}.dn{{color:var(--dn)}}
+.s{{font-size:21px;color:var(--mu);font-weight:700;margin-top:6px}}
+.tip{{margin-top:auto;padding-top:12px}}
+.tip div{{background:var(--pn2);border-radius:14px;padding:12px 16px;font-size:23px;line-height:1.45;font-weight:700;color:#DCE5F0}}
+.tip b{{background:var(--mint);color:var(--bg);font-size:18px;padding:3px 10px;border-radius:20px;margin-right:6px;vertical-align:2px}}
+
+.it{{display:grid;grid-template-columns:48px 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}}
 .it:last-child{{border:none}}
-.no{{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--bg);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}}
-.it .tt{{font-size:20px;font-weight:900}}
-.it .ln{{font-size:16px;color:var(--mu)}}
+.no{{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--bg);font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}}
+.it .tt{{font-size:32px;font-weight:900}}
+.it .ln{{font-size:25px;color:var(--mu)}}
 .nav{{background:linear-gradient(135deg,#14453F,#13263F)}}
-.nav .x{{font-size:17px;color:#DCE5F0;line-height:1.6;margin-top:6px}}
+.nav .x{{font-size:24px;color:#DCE5F0;line-height:1.6;margin-top:6px}}
 .nav .x b{{color:var(--mint)}}
-.nav .w{{display:inline-block;background:rgba(62,224,181,.14);color:var(--mint2);border-radius:20px;padding:3px 12px;font-size:16px;font-weight:700;margin:4px 6px 0 0}}
-.foot{{position:absolute;left:40px;right:40px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:12.5px;line-height:1.45;color:#6F85A3}}
-.foot .brand{{font-weight:900;font-size:19px;flex:none;color:var(--tx)}}
+.nav .w{{display:inline-block;background:rgba(62,224,181,.14);color:var(--mint2);border-radius:20px;padding:5px 14px;font-size:22px;font-weight:700;margin:6px 8px 0 0}}
+.foot{{position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:17px;line-height:1.45;color:#6F85A3}}
+.foot .brand{{font-weight:900;font-size:22px;flex:none;color:var(--tx)}}
 .foot .brand i{{font-style:normal;color:var(--mint)}}
 /* 2·3·4장 */
-.lead{{position:relative;font-size:24px;color:var(--mu);margin-top:8px;font-weight:700}}
-.term{{margin-top:22px;background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:30px 30px}}
-.term h2{{font-size:38px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}}
+.lead{{position:relative;font-size:26px;color:var(--mu);margin-top:8px;font-weight:700}}
+.term{{margin-top:18px;background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:24px 28px}}
+.term h2{{font-size:36px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}}
 .term h2 i{{font-style:normal;background:var(--mint);color:var(--bg);font-size:17px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
-.term .def{{font-size:24px;color:#DCE5F0;margin:8px 0 14px 46px;font-weight:700}}
-.kv{{display:grid;grid-template-columns:150px 1fr;gap:12px 16px;margin-left:46px;font-size:22.5px;line-height:1.5}}
-.kv b{{font-size:17px;font-weight:900;color:var(--mint);border:1.5px solid rgba(62,224,181,.45);border-radius:20px;text-align:center;padding:2px 0;align-self:start;margin-top:2px}}
+.term .def{{font-size:27px;color:#DCE5F0;margin:6px 0 10px 0;font-weight:700}}
+.kv{{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-left:0;font-size:26px;line-height:1.45}}
+.kv b{{font-size:19px;font-weight:900;color:var(--mint);border:1.5px solid rgba(62,224,181,.45);border-radius:20px;text-align:center;padding:2px 0;align-self:start;margin-top:2px}}
 .kv span{{color:#DCE5F0}}
-.deep{{margin-top:18px;background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:24px 28px}}
-.deep h2{{font-size:31px;font-weight:900;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}}
+.deep{{margin-top:20px;background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:28px 30px}}
+.deep h2{{font-size:36px;font-weight:900;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}}
 .deep h2 i{{font-style:normal;background:var(--mint);color:var(--bg);font-size:15px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
-.deep .kv{{margin-left:40px;margin-top:12px;font-size:21px;gap:10px 14px;grid-template-columns:136px 1fr}}
-.deep .kv b{{font-size:16px}}
+.deep .kv{{margin-left:0;margin-top:14px;font-size:26.5px;gap:12px 14px;grid-template-columns:150px 1fr}}
+.deep .kv b{{font-size:19px}}
 .bas{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}}
-.ba{{background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:28px 28px;min-height:318px}}
-.ba .nn{{font-size:50px;font-weight:900;color:var(--mint);line-height:1;letter-spacing:-.04em}}
-.ba h3{{font-size:30px;font-weight:900;margin-top:12px;letter-spacing:-.03em}}
-.ba p{{font-size:21.5px;line-height:1.6;color:#C9D5E4;margin-top:10px}}
-.close{{margin-top:30px;border-left:6px solid var(--mint);padding:6px 0 6px 24px;font-size:30px;font-weight:900;line-height:1.5}}
+.ba{{background:var(--pn);border:1px solid var(--line);border-radius:20px;padding:26px 28px;min-height:330px}}
+.ba .nn{{font-size:46px;font-weight:900;color:var(--mint);line-height:1;letter-spacing:-.04em}}
+.ba h3{{font-size:32px;font-weight:900;margin-top:12px;letter-spacing:-.03em}}
+.ba p{{font-size:24px;line-height:1.5;color:#C9D5E4;margin-top:10px}}
+.close{{margin-top:24px;border-left:6px solid var(--mint);padding:6px 0 6px 24px;font-size:30px;font-weight:900;line-height:1.5}}
 """
 
 
@@ -196,23 +197,24 @@ def panel(d, cls=""):
 def c1():
     iss = "".join(f'<div class="it"><span class="no">{i+1}</span><span class="tt">{html.escape(t)}</span><span class="ln">{html.escape(l)}</span></div>'
                   for i, (t, l) in enumerate(ISSUES))
-    words = "".join(f'<span class="w">{html.escape(t[0])}</span>' for t in TERMS)
-    nav = (f'<div class="p nav"><div class="lab"><b>뒷장에서 자세히</b></div>'
-           f'<div class="x"><b>2장</b> 오늘 꼭 알 말 3</div><div>{words}</div>'
-           f'<div class="x"><b>3장</b> 오늘 이슈, 한 걸음 더</div><div class="x"><b>4장</b> 처음부터 알아야 할 기본기</div></div>')
-    return (f'<section class="card" id="c1">{head(1, DATE)}'
-            f'<div class="g2">{panel(KR, "big")}{panel(US, "big")}</div>'
-            f'<div class="p iss"><div class="lab"><b>오늘의 핵심 이슈</b><span>시장을 움직인 이유</span></div>{iss}</div>'
-            f'<div class="g2">{panel(CHIPS)}{panel(ETF)}</div>'
-            f'<div class="g2">{panel(KRN)}{nav}</div>'
-            f'{foot(html.escape(SRC) + "<br>" + html.escape(NOTE))}</section>')
+    return (f'<section class="card" id="c1">{head(1, DATE)}<div class="stack"><div class="two">{panel(KR, "big")}{panel(US, "big")}</div>'
+            f'<div class="p"><div class="lab"><b>오늘의 핵심 이슈</b><span>시장을 움직인 이유</span></div>{iss}</div></div>'
+            f'{foot(html.escape(SRC))}</section>')
 
 
-def c2():
+def c1b():
+    words = " · ".join(html.escape(t[0]) for t in TERMS)
+    nav = (f'<div class="p nav"><div class="x"><b>3장</b> 오늘 꼭 알 말 — {words}</div>'
+           f'<div class="x"><b>4장</b> 오늘 이슈, 한 걸음 더 · <b>5장</b> 처음부터 알아야 할 기본기</div></div>')
+    return (f'<section class="card" id="c2">{head(2, "반도체 · ETF · ==간밤 한국==")}<div class="stack">{panel(CHIPS)}{panel(ETF)}{panel(KRN)}</div>'
+            f'{foot(html.escape(NOTE))}</section>')
+
+
+def c2x():
     t = "".join(f'<div class="term"><h2><i>{k+1}</i>{html.escape(w)}</h2><div class="def">{html.escape(d)}</div>'
                 f'<div class="kv"><b>비유하면</b><span>{fmt(a)}</span><b>오늘 숫자로</b><span>{fmt(n)}</span><b>내 돈과 연결</b><span>{fmt(m)}</span></div></div>'
                 for k, (w, d, a, n, m) in enumerate(TERMS))
-    return (f'<section class="card" id="c2">{head(2, "오늘 꼭 알 말 ==3==", "오늘 시장 노트에서 막히기 쉬운 말만 골랐어요.")}{t}'
+    return (f'<section class="card" id="c3">{head(3, "오늘 꼭 알 말 ==3==", "오늘 시장 노트에서 막히기 쉬운 말만 골랐어요.")}{t}'
             f'{foot(html.escape("비유는 이해를 돕기 위한 단순화입니다. 레버리지 예시는 설명용 계산이며 실제 결과는 기간·수수료에 따라 다릅니다."))}</section>')
 
 
@@ -220,20 +222,20 @@ def c3():
     t = "".join(f'<div class="deep"><h2><i>{k+1}</i>{html.escape(h)}</h2>'
                 f'<div class="kv"><b>무슨 일?</b><span>{fmt(a)}</span><b>왜 반응?</b><span>{fmt(b)}</span><b>초보 체크</b><span>{fmt(c)}</span></div></div>'
                 for k, (h, a, b, c) in enumerate(DEEP))
-    return (f'<section class="card" id="c3">{head(3, "오늘 이슈, ==한 걸음 더==", "뉴스 한 줄 뒤에 있는 ‘왜’를 따라가 봅니다.")}{t}'
+    return (f'<section class="card" id="c4">{head(4, "오늘 이슈, ==한 걸음 더==", "뉴스 한 줄 뒤에 있는 ‘왜’를 따라가 봅니다.")}{t}'
             f'{foot(html.escape(SRC))}</section>')
 
 
 def c4():
     b = "".join(f'<div class="ba"><div class="nn">{k+1:02d}</div><h3>{html.escape(h)}</h3><p>{fmt(p)}</p></div>' for k, (h, p) in enumerate(BASICS))
-    return (f'<section class="card" id="c4">{head(4, "처음부터 알아야 할 ==기본기==", "시장 노트를 읽기 전에 깔아 두면 좋은 여섯 가지.")}'
+    return (f'<section class="card" id="c5">{head(5, "처음부터 알아야 할 ==기본기==", "시장 노트를 읽기 전에 깔아 두면 좋은 여섯 가지.")}'
             f'<div class="bas">{b}</div><div class="close">{fmt(CLOSING)}</div>{foot(html.escape(NOTE))}</section>')
 
 
 def main():
     out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=True)
     src = out / "_page.html"
-    src.write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{c1()}{c2()}{c3()}{c4()}</body></html>', encoding="utf-8")
+    src.write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{c1()}{c1b()}{c2x()}{c3()}{c4()}</body></html>', encoding="utf-8")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         try:
@@ -250,7 +252,7 @@ def main():
         b.close()
     src.unlink()
     from PIL import Image
-    w, h, g = 405, 540, 16
+    w, h, g = 324, 432, 14
     sheet = Image.new("RGB", (N * w + (N + 1) * g, h + 2 * g), "#D9DCD6")
     for i in range(N):
         sheet.paste(Image.open(out / f"card_{i+1}.png").resize((w, h)), (g + i * (w + g), g))
