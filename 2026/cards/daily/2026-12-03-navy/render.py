@@ -101,11 +101,11 @@ CSS = f"""
 @font-face{{font-family:NK;src:url({FONT}/NotoSansKR-Regular.otf);font-weight:400}}
 @font-face{{font-family:NK;src:url({FONT}/NotoSansKR-Bold.otf);font-weight:700}}
 @font-face{{font-family:NK;src:url({FONT}/NotoSansKR-Black.otf);font-weight:900}}
-:root{{--bg:#F3F6FA;--navy:#0F2340;--pn:#FFFFFF;--pn2:#E6F7F1;--mint:#14B08F;--mint2:#0F7F68;--tx:#0F2340;--mu:#56667D;--line:#E1E8F0;--up:#D63B3B;--dn:#1F5FCC}}
+:root{{--bg:linear-gradient(160deg,#B5DDF0 0%,#BCE8E0 100%);--navy:#0F2340;--pn:#FFFFFF;--pn2:#E6F7F1;--mint:#14B08F;--mint2:#0F7F68;--tx:#0F2340;--mu:#34475F;--line:#DCE6EE;--up:#D63B3B;--dn:#1F5FCC}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{background:#333;font-family:NK;color:var(--tx);word-break:keep-all}}
 .card{{width:{W}px;height:{H}px;position:relative;overflow:hidden;background:var(--bg);padding:40px 40px 0}}
-.card::before{{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--navy) 70%,var(--mint) 70%)}}
+.card::before{{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--navy)}}
 .hd{{position:relative;display:flex;justify-content:space-between;align-items:flex-end}}
 .pill{{display:inline-block;border:1.5px solid var(--navy);background:var(--navy);color:#fff;padding:6px 16px;border-radius:30px;font-size:21px;font-weight:700;letter-spacing:.08em}}
 .hd h1{{font-size:54px;font-weight:900;letter-spacing:-.04em;margin-top:12px;line-height:1.12}}
@@ -117,7 +117,7 @@ h1 .hl{{background:none;color:var(--mint)}}
 .two .p{{padding:22px 22px 20px}}
 .two .row .n{{font-size:26px}}.two .big .row .v,.two .row .v{{font-size:36px}}.two .chg{{font-size:28px;min-width:0}}
 .two .row{{flex-wrap:wrap;gap:0 12px}}.two .row .n{{flex-basis:100%}}.two .row .v{{flex:1}}
-.p{{background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:22px;padding:24px 30px 22px;display:flex;flex-direction:column}}
+.p{{background:var(--pn);border:1px solid var(--line);box-shadow:0 5px 0 rgba(15,35,64,.18);border:2px solid #24476B !important;border-radius:22px;padding:24px 30px 22px;display:flex;flex-direction:column}}
 .lab{{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:900;margin-bottom:4px}}
 .lab::before{{content:"";width:7px;height:28px;background:var(--mint);border-radius:3px;margin-right:10px}}
 .lab b{{flex:1}}
@@ -147,20 +147,20 @@ h1 .hl{{background:none;color:var(--mint)}}
 .foot .brand i{{font-style:normal;color:var(--mint)}}
 /* 2·3·4장 */
 .lead{{position:relative;font-size:28px;color:var(--mu);margin-top:8px;font-weight:700}}
-.term{{margin-top:18px;background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:24px 28px}}
+.term{{margin-top:18px;background:var(--pn);border:1px solid var(--line);box-shadow:0 5px 0 rgba(15,35,64,.18);border:2px solid #24476B !important;border-radius:20px;padding:24px 28px}}
 .term h2{{font-size:36px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}}
 .term h2 i{{font-style:normal;background:var(--navy);color:#fff;font-size:17px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
 .term .def{{font-size:29px;color:var(--tx);margin:6px 0 10px 0;font-weight:700}}
 .kv{{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-left:0;font-size:28px;line-height:1.42}}
 .kv b{{font-size:19px;font-weight:900;color:var(--mint2);background:var(--pn2);border:1.5px solid var(--pn2);border-radius:20px;text-align:center;padding:2px 0;align-self:start;margin-top:2px}}
 .kv span{{color:#26364D}}
-.deep{{margin-top:20px;background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:28px 30px}}
+.deep{{margin-top:20px;background:var(--pn);border:1px solid var(--line);box-shadow:0 5px 0 rgba(15,35,64,.18);border:2px solid #24476B !important;border-radius:20px;padding:28px 30px}}
 .deep h2{{font-size:36px;font-weight:900;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}}
 .deep h2 i{{font-style:normal;background:var(--navy);color:#fff;font-size:15px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
 .deep .kv{{margin-left:0;margin-top:14px;font-size:29px;gap:12px 14px;grid-template-columns:150px 1fr}}
 .deep .kv b{{font-size:19px}}
 .bas{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}}
-.ba{{background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:26px 28px;min-height:310px}}
+.ba{{background:var(--pn);border:1px solid var(--line);box-shadow:0 5px 0 rgba(15,35,64,.18);border:2px solid #24476B !important;border-radius:20px;padding:26px 28px;min-height:310px}}
 .ba .nn{{font-size:46px;font-weight:900;color:var(--mint);line-height:1;letter-spacing:-.04em}}
 .ba h3{{font-size:34px;font-weight:900;margin-top:12px;letter-spacing:-.03em}}
 .ba p{{font-size:29px;line-height:1.45;color:#26364D;margin-top:10px}}
