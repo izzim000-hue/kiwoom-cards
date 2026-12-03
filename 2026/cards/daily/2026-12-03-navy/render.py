@@ -26,10 +26,8 @@ CHIPS = {"t": "반도체", "asof": "12.2 현지", "rows": [
     ("필라델피아 반도체지수", "9,626.80", "−2.59%"),
     ("엔비디아", "151.72달러", "−3.00%"),
     ("마이크론", "719.51달러", "−1.65%"),
-    ("인텔", "", "−3.26%"),
-    ("AMD", "", "−1.28%"),
-    ("브로드컴", "", "−0.44%"),
-], "tip": "한국 증시는 ==반도체 비중이 커서== 이 칸이 다음 날 코스피에 자주 번져요."}
+], "sub": "인텔 −3.26% · AMD −1.28% · 브로드컴 −0.44%",
+   "tip": "한국 증시는 ==반도체 비중이 커서== 다음 날 코스피에 자주 번져요."}
 ETF = {"t": "ETF로 보는 차이", "asof": "12.2 현지", "rows": [
     ("S&P500 따라가는 ETF", "지수와 거의 같이", "≈ −0.04%"),
     ("반도체지수", "기초 지수", "−2.59%"),
@@ -38,7 +36,7 @@ ETF = {"t": "ETF로 보는 차이", "asof": "12.2 현지", "rows": [
 KRN = {"t": "간밤 한국 관련 지표", "asof": "", "rows": [
     ("코스피200 야간선물", "", ""),
     ("SK하이닉스 미국 예탁증서", "131.38달러", "−1.94%"),
-], "tip": "야간선물은 ==밤사이 매겨진 코스피200 가격표==. 다음 날 아침 분위기를 미리 보는 창."}
+], "tip": "야간선물은 ==밤사이 매겨진 코스피200 가격표==."}
 
 TERMS = [  # 2장: (말, 한 줄 정의, 비유, 오늘 숫자로 보면, 내 돈과 연결)
     ("미국 10년물 국채금리",
@@ -50,34 +48,34 @@ TERMS = [  # 2장: (말, 한 줄 정의, 비유, 오늘 숫자로 보면, 내 �
      "지수의 하루 움직임을 2배·3배로 따라가게 만든 상품.",
      "지수가 걸을 때 ==뛰어가는 쌍둥이==. 오를 때도, 넘어질 때도 크게.",
      "반도체지수 −2.59% → 반도체 3배 ETF(SOXL) −7.82%.",
-     "매일 배수를 다시 맞춰서, 지수가 +10% 뒤 −10%면 지수는 −1%지만 3배는 +30% 뒤 −30%로 ==−9%==. 오르내림이 반복되면 원금이 깎일 수 있어요(예시 계산)."),
+     "지수가 +10% 뒤 −10%면 지수는 −1%, 3배는 ==−9%==. 오르내림이 반복되면 원금이 깎일 수 있어요(예시 계산)."),
     ("순매수",
      "산 금액에서 판 금액을 뺀 값. 플러스면 더 많이 샀다는 뜻.",
      "시장이라는 버스에 ==누가 타고 누가 내렸는지== 보는 승객 명단.",
      "외국인 +7,471억 · 기관 +7,313억 · 개인 −2조 4,040억(코스피).",
-     "지수가 오른 날 ==누가 샀는지==를 같이 보면 그 상승이 어디서 왔는지 보입니다. 외국인 매매는 환율과 함께 보면 흐름이 더 잘 읽혀요."),
+     "지수가 오른 날 ==누가 샀는지==를 보면 상승이 어디서 왔는지 보입니다."),
 ]
 DEEP = [  # 3장: (제목, 무슨 일?, 왜 시장이 반응?, 초보 체크)
     ("반도체 수출 규제 불확실성",
-     "젠슨 황 엔비디아 CEO의 미 의회 청문회를 앞두고 대중국 반도체 수출 규제가 다시 거론. 엔비디아 −3.00%, 반도체지수 −2.59%.",
-     "중국은 큰 시장이라 규제가 세지면 매출이 줄 수 있다는 걱정이 ==결과보다 먼저 가격에== 반영됩니다.",
-     "그런데 다음 날 코스피는 +3.17%. 하루 뉴스와 실제 움직임은 다를 수 있어요."),
+     "엔비디아 CEO 의회 청문회를 앞두고 대중국 수출 규제 우려. 반도체지수 −2.59%.",
+     "매출이 줄 수 있다는 걱정이 ==결과보다 먼저 가격에== 반영돼요.",
+     "그런데 다음 날 코스피는 +3.17%. 뉴스와 결과는 다를 수 있어요."),
     ("중동 긴장 → 유가·금리 상승",
-     "중동 긴장으로 브렌트유 95.43달러, 미 10년물 국채금리 5.075%.",
-     "유가가 오르면 물가 걱정이 커지고, 그러면 ==금리를 내리기 어렵다==는 예상이 금리를 밀어 올립니다.",
-     "한국도 11월 26일 기준금리를 3.25%로 올렸어요. 변동금리 대출이면 다음 변경일 확인."),
+     "브렌트유 95.43달러, 미 10년물 5.075%.",
+     "유가↑ → 물가 걱정 → ==금리를 내리기 어렵다==는 예상 → 금리↑.",
+     "한국도 11.26 기준금리 3.25%로 인상. 변동금리 대출은 다음 변경일 확인."),
     ("기술주 → 방어주로 이동",
-     "나스닥 −0.45%, 다우 +0.63%. 헬스케어·금융주 강세, 다우는 7거래일 연속 상승.",
-     "금리가 오를 땐 먼 미래 이익보다 ==지금 버는 업종==이 상대적으로 선호되기 쉽습니다.",
-     "지수 하나만 보면 놓쳐요. 3대 지수를 나란히 보는 이유예요."),
+     "나스닥 −0.45%, 다우 +0.63%. 헬스케어·금융주 강세.",
+     "금리가 오르면 ==지금 버는 업종==이 선호되기 쉬워요.",
+     "3대 지수를 나란히 보는 이유예요."),
 ]
-BASICS = [  # 4장: 처음부터 알아야 할 기본기 (제목, 풀이)
-    ("지수는 ‘시장 성적표’", "코스피는 한국 대표 회사들을 한 바구니에 담아 평균 낸 점수. 한 종목이 아니라 시장 전체의 기분을 봅니다."),
-    ("숫자보다 ‘%’를 본다", "다우 5만과 코스피 5천은 크기가 달라 점수로 비교할 수 없어요. 등락률(%)로 봐야 같은 저울에 올라갑니다."),
-    ("미국장은 한국의 밤에 열린다", "그래서 아침에는 ‘간밤 미국’을 먼저 봅니다. 미국 분위기가 한국 아침 장에 자주 넘어와요."),
-    ("금리와 주가는 시소", "금리가 오르면 안전한 이자의 매력이 커져 주식은 눌리기 쉬워요. 늘 그렇진 않지만 기본 방향입니다."),
-    ("환율은 거꾸로 읽는다", "1,300원 → 1,400원은 달러가 비싸진 것 = 원화가 약해진 것. 숫자가 오르면 원화 힘은 내려갑니다."),
-    ("뉴스는 ‘이유’, 숫자는 ‘결과’", "오늘 숫자 옆에 ‘왜’를 한 줄 적는 습관. 이게 쌓이면 남의 말에 덜 흔들립니다."),
+BASICS = [  # 5장: 처음부터 알아야 할 기본기 (제목, 풀이) — 한 칸 2줄 이내
+    ("지수는 ‘시장 성적표’", "대표 회사들을 한 바구니에 담아 낸 평균 점수예요."),
+    ("숫자보다 ‘%’를 본다", "지수마다 크기가 달라 등락률(%)로 비교해요."),
+    ("미국장은 한국의 밤에", "그래서 아침엔 ‘간밤 미국’부터 봅니다."),
+    ("금리와 주가는 시소", "금리가 오르면 주식은 눌리기 쉬워요(늘은 아님)."),
+    ("환율은 거꾸로 읽는다", "숫자가 오르면 원화 힘은 내려간 거예요."),
+    ("뉴스는 이유, 숫자는 결과", "숫자 옆에 ‘왜’를 한 줄 적어 두세요."),
 ]
 CLOSING = "시장을 매일 보는 목적은 내일을 맞히는 게 아니라,\n==내 돈이 지금 어떤 바람을 맞고 있는지== 아는 것입니다."
 SRC = "출처: 아시아경제·파이낸셜뉴스·글로벌이코노믹(국내) · 뉴스핌·서울신문·센머니(뉴욕 마감)"
@@ -117,7 +115,7 @@ h1 .hl{{background:none;color:var(--mint)}}
 .stack>*{{margin-top:16px}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 .two .p{{padding:22px 22px 20px}}
-.two .row .n{{font-size:23px}}.two .big .row .v,.two .row .v{{font-size:36px}}.two .chg{{font-size:24px;min-width:0}}
+.two .row .n{{font-size:26px}}.two .big .row .v,.two .row .v{{font-size:36px}}.two .chg{{font-size:28px;min-width:0}}
 .two .row{{flex-wrap:wrap;gap:0 12px}}.two .row .n{{flex-basis:100%}}.two .row .v{{flex:1}}
 .p{{background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:22px;padding:24px 30px 22px;display:flex;flex-direction:column}}
 .lab{{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:900;margin-bottom:4px}}
@@ -125,47 +123,49 @@ h1 .hl{{background:none;color:var(--mint)}}
 .lab b{{flex:1}}
 .lab span{{font-size:20px;font-weight:700;color:var(--mu)}}
 .row{{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:7px 0}}
-.row .n{{font-size:26px;font-weight:700;color:var(--mu);flex:1}}
-.row .v{{font-size:34px;font-weight:900;letter-spacing:-.01em}}
+.row .n{{font-size:29px;font-weight:700;color:var(--mu);flex:1}}
+.row .v{{font-size:38px;font-weight:900;letter-spacing:-.01em}}
 .row .v.na{{font-size:22px;color:#9AA8BA;font-weight:700}}
 .big .row .v{{font-size:42px}}
-.chg{{font-size:28px;font-weight:900;min-width:120px;text-align:right}}.up{{color:var(--up)}}.dn{{color:var(--dn)}}
-.s{{font-size:21px;color:var(--mu);font-weight:700;margin-top:6px}}
+.chg{{font-size:31px;font-weight:900;min-width:120px;text-align:right}}.up{{color:var(--up)}}.dn{{color:var(--dn)}}
+.s{{font-size:25px;color:var(--mu);font-weight:700;margin-top:6px}}
 .tip{{margin-top:auto;padding-top:12px}}
-.tip div{{background:var(--pn2);border-radius:14px;padding:12px 16px;font-size:23px;line-height:1.45;font-weight:700;color:var(--tx)}}
-.tip b{{background:var(--navy);color:#fff;font-size:18px;padding:3px 10px;border-radius:20px;margin-right:6px;vertical-align:2px}}
+.tip div{{background:var(--pn2);border-radius:14px;padding:12px 16px;font-size:26px;line-height:1.45;font-weight:700;color:var(--tx)}}
+.tip b{{background:var(--navy);color:#fff;font-size:20px;padding:3px 10px;border-radius:20px;margin-right:6px;vertical-align:2px}}
 
 .it{{display:grid;grid-template-columns:48px 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}}
 .it:last-child{{border:none}}
 .no{{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}}
-.it .tt{{font-size:32px;font-weight:900}}
-.it .ln{{font-size:25px;color:var(--mu)}}
+.it .tt{{font-size:34px;font-weight:900}}
+.it .ln{{font-size:28px;color:var(--mu)}}
 .nav{{background:linear-gradient(135deg,#14453F,#13263F)}}
 .nav .x{{font-size:24px;color:#DCE5F0;line-height:1.6;margin-top:6px}}
 .nav .x b{{color:var(--mint)}}
 .nav .w{{display:inline-block;background:rgba(62,224,181,.14);color:var(--mint2);border-radius:20px;padding:5px 14px;font-size:22px;font-weight:700;margin:6px 8px 0 0}}
-.foot{{position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:17px;line-height:1.45;color:var(--mu)}}
+.foot{{position:absolute;left:40px;right:40px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:19px;line-height:1.45;color:var(--mu)}}
 .foot .brand{{font-weight:900;font-size:22px;flex:none;color:var(--tx)}}
 .foot .brand i{{font-style:normal;color:var(--mint)}}
 /* 2·3·4장 */
-.lead{{position:relative;font-size:26px;color:var(--mu);margin-top:8px;font-weight:700}}
+.lead{{position:relative;font-size:28px;color:var(--mu);margin-top:8px;font-weight:700}}
 .term{{margin-top:18px;background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:24px 28px}}
 .term h2{{font-size:36px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}}
 .term h2 i{{font-style:normal;background:var(--navy);color:#fff;font-size:17px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
-.term .def{{font-size:27px;color:var(--tx);margin:6px 0 10px 0;font-weight:700}}
-.kv{{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-left:0;font-size:26px;line-height:1.45}}
+.term .def{{font-size:29px;color:var(--tx);margin:6px 0 10px 0;font-weight:700}}
+.kv{{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-left:0;font-size:28px;line-height:1.42}}
 .kv b{{font-size:19px;font-weight:900;color:var(--mint2);background:var(--pn2);border:1.5px solid var(--pn2);border-radius:20px;text-align:center;padding:2px 0;align-self:start;margin-top:2px}}
 .kv span{{color:#26364D}}
 .deep{{margin-top:20px;background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:28px 30px}}
 .deep h2{{font-size:36px;font-weight:900;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}}
 .deep h2 i{{font-style:normal;background:var(--navy);color:#fff;font-size:15px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
-.deep .kv{{margin-left:0;margin-top:14px;font-size:26.5px;gap:12px 14px;grid-template-columns:150px 1fr}}
+.deep .kv{{margin-left:0;margin-top:14px;font-size:29px;gap:12px 14px;grid-template-columns:150px 1fr}}
 .deep .kv b{{font-size:19px}}
 .bas{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}}
-.ba{{background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:26px 28px;min-height:330px}}
+.ba{{background:var(--pn);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,35,64,.06);border-radius:20px;padding:26px 28px;min-height:310px}}
 .ba .nn{{font-size:46px;font-weight:900;color:var(--mint);line-height:1;letter-spacing:-.04em}}
-.ba h3{{font-size:32px;font-weight:900;margin-top:12px;letter-spacing:-.03em}}
-.ba p{{font-size:24px;line-height:1.5;color:#26364D;margin-top:10px}}
+.ba h3{{font-size:34px;font-weight:900;margin-top:12px;letter-spacing:-.03em}}
+.ba p{{font-size:29px;line-height:1.45;color:#26364D;margin-top:10px}}
+#c4 .deep .kv{{font-size:32px}}#c4 .deep h2{{font-size:40px}}#c4 .deep .kv b{{font-size:21px}}
+#c2 .row .n{{font-size:31px}}#c2 .row .v{{font-size:41px}}#c2 .chg{{font-size:33px}}#c2 .tip div{{font-size:27px}}
 .close .hl{{background:none;color:var(--mint2)}}
 .close{{margin-top:24px;border-left:6px solid var(--mint);padding:6px 0 6px 24px;font-size:30px;font-weight:900;line-height:1.5}}
 """
