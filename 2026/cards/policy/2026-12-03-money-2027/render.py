@@ -54,63 +54,71 @@ def fmt(s):
     return s.replace("\n", "<br>")
 
 
+ICON = {"최저임금": "💰", "아이맞이지원금": "👶", "아동수당 개편": "🧒", "월세 세액공제": "🏠", "근로장려금": "💵",
+        "기준 중위소득": "📊", "국민연금 보험료율": "🧓", "국민연금": "🧓", "1주택 종부세 공제": "🏡", "1주택 종부세": "🏡",
+        "가상자산 과세": "🪙"}
+
 CSS = f"""
 @font-face{{font-family:NK;src:url({FONT}/NotoSansKR-Regular.otf);font-weight:400}}
 @font-face{{font-family:NK;src:url({FONT}/NotoSansKR-Bold.otf);font-weight:700}}
 @font-face{{font-family:NK;src:url({FONT}/NotoSansKR-Black.otf);font-weight:900}}
-:root{{--yel:#F2C94C;--yel2:#F8E3A0;--ink:#1C1A15;--muted:#8A8170;--soft:#5A5344;--line:rgba(28,26,21,.14);--paper:#FBF6E9}}
+:root{{--yel:#F7C948;--yel2:#FFE58A;--ink:#1C1A15;--muted:#7C7362;--soft:#4A4436;--cream:#FFF8E1}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:#888;font-family:NK;color:var(--ink);word-break:keep-all}}
-.card{{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--paper)}}
-.top{{position:absolute;left:72px;right:72px;top:56px;display:flex;justify-content:space-between;font-size:19px;letter-spacing:.14em;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line)}}
-.top b{{color:var(--ink);font-weight:700}}
-.foot{{position:absolute;left:72px;right:72px;bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:17px;color:var(--muted);line-height:1.5}}
-.foot .brand{{font-weight:700;color:var(--ink);font-size:19px;letter-spacing:.08em;flex:none}}
-.hl{{background:linear-gradient(transparent 62%,var(--yel2) 62%)}}
-/* 1 grid */
-.g .title{{position:absolute;left:72px;right:72px;top:132px;font-size:80px;font-weight:900;letter-spacing:-.04em;line-height:1.12}}
-.g .title em{{font-style:normal;background:linear-gradient(transparent 60%,var(--yel) 60%)}}
-.g .sub{{position:absolute;left:74px;top:328px;font-size:23px;color:var(--soft)}}
-.g .grid{{position:absolute;left:72px;right:72px;top:398px}}
-.g .lab{{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.04em;margin-top:30px}}
-.g .lab:first-child{{margin-top:0}}
-.g .lab i{{font-style:normal;color:var(--muted);font-weight:400}}
-.g .lab:after{{content:"";flex:1;border-top:1.5px solid var(--ink)}}
-.g .row{{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}}
-.g .cell{{height:194px;padding:6px 22px 0;border-left:1px solid var(--line);display:flex;flex-direction:column}}
-.g .cell:first-child{{border-left:none;padding-left:0}}
+body{{background:#888;font-family:NK,'Noto Color Emoji';color:var(--ink);word-break:keep-all}}
+.ic{{font-family:'Noto Color Emoji'}}
+.card{{width:1080px;height:1350px;position:relative;overflow:hidden}}
+.top{{position:absolute;left:64px;right:64px;top:50px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700;letter-spacing:.12em}}
+.top .pill{{background:var(--ink);color:var(--yel);padding:7px 16px;border-radius:30px;letter-spacing:.06em}}
+.foot{{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:17px;line-height:1.5}}
+.foot .brand{{font-weight:900;font-size:21px;flex:none}}
+.hl{{background:linear-gradient(transparent 58%,var(--yel) 58%)}}
+/* 1 */
+.g{{background:var(--yel)}}
+.g .foot{{color:#5C4A12}}
+.g .title{{position:absolute;left:64px;right:64px;top:112px;font-size:84px;font-weight:900;letter-spacing:-.045em;line-height:1.28}}
+.g .title em{{font-style:normal;background:var(--ink);color:var(--yel);padding:0 16px 4px;border-radius:14px;display:inline-block;line-height:1.12}}
+.g .big9{{position:absolute;right:40px;top:70px;font-size:330px;font-weight:900;line-height:1;color:rgba(255,255,255,.35);letter-spacing:-.06em}}
+.g .grid{{position:absolute;left:52px;right:52px;top:345px}}
+.g .lab{{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px 12px;font-size:21px;font-weight:900}}
+.g .lab b{{background:var(--ink);color:var(--yel);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:17px}}
+.g .row{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}}
+.g .cell{{height:222px;background:#fff;border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(28,26,21,.12)}}
+.g .hd{{display:flex;align-items:center;gap:10px}}
+.g .ico{{width:46px;height:46px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:25px}}
 .g .nm{{font-size:21px;font-weight:700;color:var(--soft)}}
-.g .num{{font-size:38px;font-weight:900;margin-top:8px;letter-spacing:-.035em;line-height:1.15}}
-.g .det{{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.4}}
-.g .badge{{margin-top:auto;margin-bottom:8px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:9px;color:var(--soft)}}
-.g .badge:before{{content:"";width:12px;height:12px;border-radius:50%}}
-.b-ok:before{{background:var(--ink)}}
-.b-pass:before{{background:var(--yel);box-shadow:0 0 0 1.5px var(--ink)}}
-.b-wip:before{{border:1.5px dashed var(--soft)}}
-.legend{{position:absolute;left:72px;top:1180px;display:flex;gap:28px;font-size:16px;color:var(--muted)}}
-/* 2 check */
-.ck .t2{{position:absolute;left:72px;right:72px;top:132px;font-size:64px;font-weight:900;line-height:1.2;letter-spacing:-.035em}}
-.ck .t2 em{{font-style:normal;background:linear-gradient(transparent 60%,var(--yel) 60%)}}
-.ck .t2 small{{display:block;font-size:23px;font-weight:400;color:var(--soft);margin-top:18px;letter-spacing:0}}
-.ck .tbl{{position:absolute;left:72px;right:72px;top:330px;border-top:1.5px solid var(--ink)}}
-.ck .r{{display:grid;grid-template-columns:56px 210px 1fr 50px;align-items:center;height:92px;border-bottom:1px solid var(--line)}}
-.ck .i{{font-size:17px;color:var(--muted);letter-spacing:.06em}}
-.ck .k{{font-size:21px;font-weight:700;color:var(--soft)}}
-.ck .q{{font-size:25px;font-weight:700;line-height:1.38}}
-.box{{display:block;width:32px;height:32px;border:1.5px solid var(--ink);border-radius:7px;margin-left:auto}}
-/* 3 why */
-.wy{{background:var(--yel);color:var(--ink)}}
-.wy .top{{color:rgba(28,26,21,.6);border-color:rgba(28,26,21,.25)}}
-.wy .foot{{color:rgba(28,26,21,.6)}}
-.wy .kick{{position:absolute;left:72px;top:250px;font-size:20px;font-weight:700;letter-spacing:.14em}}
-.wy .big{{position:absolute;left:72px;right:72px;top:312px;font-size:74px;font-weight:900;line-height:1.28;letter-spacing:-.04em}}
-.wy .big .hl{{background:linear-gradient(transparent 64%,rgba(255,255,255,.6) 64%)}}
-.wy .body{{position:absolute;left:72px;right:150px;top:790px;font-size:28px;line-height:1.75;color:#2E2A20;border-top:1.5px solid var(--ink);padding-top:36px}}
+.g .num{{font-size:36px;font-weight:900;margin-top:12px;letter-spacing:-.04em;line-height:1.15}}
+.g .det{{font-size:17px;color:var(--muted);margin-top:6px;line-height:1.4}}
+.g .badge{{margin-top:auto;align-self:flex-start;font-size:17px;font-weight:900;padding:5px 14px;border-radius:30px}}
+.b-ok{{background:var(--ink);color:var(--yel)}}
+.b-pass{{background:var(--yel);color:var(--ink)}}
+.b-wip{{border:2px dashed var(--ink);color:var(--ink)}}
+/* 2 */
+.ck{{background:var(--cream)}}
+.ck .band{{position:absolute;left:0;right:0;top:0;height:320px;background:var(--yel)}}
+.ck .foot{{color:var(--muted)}}
+.ck .t2{{position:absolute;left:64px;right:64px;top:128px;font-size:72px;font-weight:900;line-height:1.15;letter-spacing:-.04em}}
+.ck .t2 em{{font-style:normal;background:var(--ink);color:var(--yel);padding:0 16px 4px;border-radius:14px;display:inline-block;line-height:1.12}}
+.ck .t2 small{{display:block;font-size:24px;font-weight:700;color:#5C4A12;margin-top:18px;letter-spacing:0}}
+.ck .tbl{{position:absolute;left:52px;right:52px;top:296px}}
+.ck .r{{display:grid;grid-template-columns:58px 200px 1fr 46px;align-items:center;height:86px;background:#fff;border-radius:18px;margin-bottom:10px;padding:0 20px 0 16px;box-shadow:0 4px 0 rgba(28,26,21,.08)}}
+.ck .ico{{font-size:30px}}
+.ck .k{{font-size:20px;font-weight:900;color:var(--soft)}}
+.ck .q{{font-size:24px;font-weight:700;line-height:1.35}}
+.box{{display:block;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:9px;margin-left:auto}}
+/* 3 */
+.wy{{background:var(--ink);color:#fff}}
+.wy .top .pill{{background:var(--yel);color:var(--ink)}}.wy .top span:last-child{{color:var(--ink)}}
+.wy .foot{{color:rgba(255,255,255,.55)}}
+.wy .dot{{position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:var(--yel)}}
+.wy .kick{{position:absolute;left:64px;top:300px;font-size:24px;font-weight:900;color:var(--yel);letter-spacing:.08em}}
+.wy .big{{position:absolute;left:64px;right:64px;top:350px;font-size:80px;font-weight:900;line-height:1.25;letter-spacing:-.045em}}
+.wy .big .hl{{background:none;color:var(--yel)}}
+.wy .body{{position:absolute;left:64px;right:120px;top:800px;font-size:29px;line-height:1.75;color:rgba(255,255,255,.82);border-left:6px solid var(--yel);padding-left:30px}}
 """
 
 
 def top(i, n, right):
-    return (f'<div class="top"><span><b>KIWOOM MENTOR</b> · 2027 POLICY NOTE</span>'
+    return (f'<div class="top"><span class="pill">2027 정책 노트</span>'
             f'<span>{right if i == 1 else f"{i:02d} / {n:02d}"}</span></div>')
 
 
@@ -121,27 +129,27 @@ def foot(t):
 def c1(n):
     g = ""
     for k, (lab, cells) in enumerate(GROUPS):
-        g += f'<div class="lab"><i>{k+1:02d}</i>{html.escape(lab)}</div><div class="row">'
+        g += f'<div class="lab"><b>{k+1}</b>{html.escape(lab)}</div><div class="row">'
         for nm, num, det, st in cells:
-            g += (f'<div class="cell"><div class="nm">{html.escape(nm)}</div><div class="num">{html.escape(num)}</div>'
+            g += (f'<div class="cell"><div class="hd"><span class="ico ic">{ICON[nm]}</span><span class="nm">{html.escape(nm)}</span></div>'
+                  f'<div class="num">{html.escape(num)}</div>'
                   f'<div class="det">{html.escape(det)}</div><div class="badge {BADGE[st]}">{st}</div></div>')
         g += "</div>"
-    return (f'<section class="card g" id="c1">{top(1, n, html.escape(ASOF.replace(" 기준", "")))}'
+    return (f'<section class="card g" id="c1"><div class="big9">9</div>{top(1, n, html.escape(ASOF))}'
             f'<div class="title">2027년 달라지는<br><em>내 돈</em> 9가지</div>'
-            f'<div class="sub">들어오는 돈 · 돌려받는 돈 · 나가는 돈 — 다음 장에서 내 칸만 체크</div>'
             f'<div class="grid">{g}</div>{foot(FOOT1)}</section>')
 
 
 def c2(n):
-    rows = "".join(f'<div class="r"><div class="i">{k+1:02d}</div><div class="k">{html.escape(a)}</div><div class="q">{fmt(q)}</div>'
-                   f'<div><i class="box"></i></div></div>' for k, (a, q) in enumerate(CHECKS))
-    return (f'<section class="card ck" id="c2">{top(2, n, "")}'
-            f'<div class="t2"><em>나 해당?</em> 이것 하나만<small>9칸을 다 볼 필요는 없습니다. 내 칸만 찾으면 됩니다.</small></div>'
+    rows = "".join(f'<div class="r"><div class="ico ic">{ICON[a]}</div><div class="k">{html.escape(a)}</div><div class="q">{fmt(q)}</div>'
+                   f'<div><i class="box"></i></div></div>' for a, q in CHECKS)
+    return (f'<section class="card ck" id="c2"><div class="band"></div>{top(2, n, "")}'
+            f'<div class="t2"><em>나 해당?</em> 이것만 체크</div>'
             f'<div class="tbl">{rows}</div>{foot(FOOT2)}</section>')
 
 
 def c3(n):
-    return (f'<section class="card wy" id="c3">{top(3, n, "")}<div class="kick">{fmt(WHY["kicker"])}</div>'
+    return (f'<section class="card wy" id="c3"><div class="dot"></div>{top(3, n, "")}<div class="kick">{fmt(WHY["kicker"])}</div>'
             f'<div class="big">{fmt(WHY["big"])}</div><div class="body">{fmt(WHY["body"])}</div>'
             f'{foot("일반 정보 · 특정 상품 권유가 아닙니다")}</section>')
 
