@@ -165,8 +165,16 @@ h1 .hl{{background:none;color:var(--mint)}}
 .ba h3{{font-size:34px;font-weight:900;margin-top:12px;letter-spacing:-.03em}}
 .ba p{{font-size:29px;line-height:1.45;color:#26364D;margin-top:10px}}
 #c4 .deep .kv{{font-size:32px}}#c4 .deep h2{{font-size:40px}}#c4 .deep .kv b{{font-size:21px}}
-#c2 .row .n{{font-size:31px}}#c2 .row .v{{font-size:41px}}#c2 .chg{{font-size:33px}}#c2 .tip div{{font-size:27px}}
-.hd h1,.close{{color:#fff}}.hd h1 .hl{{color:#5EE6C2}}.lead,.hd .pg{{color:#B8C8DD !important}}.foot{{color:#9FB2CB !important}}.foot .brand{{color:#fff !important}}.foot .brand i{{color:#5EE6C2}}.pill{{background:#5EE6C2 !important;border-color:#5EE6C2 !important;color:#0F2340 !important}}.close .hl{{color:#5EE6C2 !important}}.close{{border-left-color:#5EE6C2 !important}}
+#c2 .row .n{{font-size:31px}}#c2 .row .v{{font-size:39px}}#c2 .row{{padding:5px 0}}#c2 .stack>*{{margin-top:14px}}#c2 .chg{{font-size:33px}}#c2 .tip div{{font-size:27px}}
+.hd h1,.close{{color:#fff}}.hd h1 .hl{{color:#5EE6C2}}.lead,.hd .pg{{color:#B8C8DD !important}}.foot{{color:#9FB2CB !important}}.foot .brand{{color:#fff !important}}.foot .brand i{{color:#5EE6C2}}.pill{{background:#5EE6C2 !important;border-color:#5EE6C2 !important;color:#0F2340 !important}}.p.cl{{border:3px solid var(--c) !important}}
+.cl .lab::before{{display:none}}
+.cl .lab b{{flex:none;background:var(--c);color:#fff;padding:4px 18px 6px;border-radius:12px;margin-right:auto}}
+.iss .it .tt{{color:#C0281F}}.iss .no{{background:#D2352F !important}}
+.term,.deep,.ba{{border:3px solid var(--c) !important}}
+.term h2,.deep h2{{color:var(--c)}}.term h2 i,.deep h2 i{{background:var(--c) !important}}
+.ba .nn,.ba h3{{color:var(--c)}}
+.kv b{{background:color-mix(in srgb,var(--c) 14%,#fff) !important;border-color:transparent !important;color:var(--c) !important}}
+.close .hl{{color:#5EE6C2 !important}}.close{{border-left-color:#5EE6C2 !important}}
 .close .hl{{background:none;color:var(--mint2)}}
 .close{{margin-top:24px;border-left:6px solid var(--mint);padding:6px 0 6px 24px;font-size:30px;font-weight:900;line-height:1.5}}
 """
@@ -190,7 +198,13 @@ def rows(d):
     return out
 
 
+COLOR = {"국내 주요지표": "#16935F", "간밤의 미국 증시": "#2356C9", "오늘의 핵심 이슈": "#D2352F",
+         "반도체": "#E0562A", "ETF로 보는 차이": "#6B3FC8", "간밤 한국 관련 지표": "#0E8A93"}
+CYCLE = ["#2356C9", "#6B3FC8", "#16935F", "#D2352F", "#E07B00", "#0E8A93"]
+
+
 def panel(d, cls=""):
+    cls += f' cl" style="--c:{COLOR.get(d["t"], "#2356C9")}'
     asof = f'<span>{html.escape(d["asof"])}</span>' if d.get("asof") else ""
     sub = f'<div class="s">{html.escape(d["sub"])}</div>' if d.get("sub") else ""
     return (f'<div class="p {cls}"><div class="lab"><b>{html.escape(d["t"])}</b>{asof}</div>{rows(d)}{sub}'
@@ -201,7 +215,7 @@ def c1():
     iss = "".join(f'<div class="it"><span class="no">{i+1}</span><span class="tt">{html.escape(t)}</span><span class="ln">{html.escape(l)}</span></div>'
                   for i, (t, l) in enumerate(ISSUES))
     return (f'<section class="card" id="c1">{head(1, DATE)}<div class="stack"><div class="two">{panel(KR, "big")}{panel(US, "big")}</div>'
-            f'<div class="p"><div class="lab"><b>오늘의 핵심 이슈</b><span>시장을 움직인 이유</span></div>{iss}</div></div>'
+            f'<div class="p cl iss" style="--c:{COLOR["오늘의 핵심 이슈"]}"><div class="lab"><b>오늘의 핵심 이슈</b><span>시장을 움직인 이유</span></div>{iss}</div></div>'
             f'{foot(html.escape(SRC))}</section>')
 
 
@@ -214,7 +228,7 @@ def c1b():
 
 
 def c2x():
-    t = "".join(f'<div class="term"><h2><i>{k+1}</i>{html.escape(w)}</h2><div class="def">{html.escape(d)}</div>'
+    t = "".join(f'<div class="term" style="--c:{CYCLE[k]}"><h2><i>{k+1}</i>{html.escape(w)}</h2><div class="def">{html.escape(d)}</div>'
                 f'<div class="kv"><b>비유하면</b><span>{fmt(a)}</span><b>오늘 숫자로</b><span>{fmt(n)}</span><b>내 돈과 연결</b><span>{fmt(m)}</span></div></div>'
                 for k, (w, d, a, n, m) in enumerate(TERMS))
     return (f'<section class="card" id="c3">{head(3, "오늘 꼭 알 말 ==3==", "오늘 시장 노트에서 막히기 쉬운 말만 골랐어요.")}{t}'
@@ -222,7 +236,7 @@ def c2x():
 
 
 def c3():
-    t = "".join(f'<div class="deep"><h2><i>{k+1}</i>{html.escape(h)}</h2>'
+    t = "".join(f'<div class="deep" style="--c:{CYCLE[(k+3)%6]}"><h2><i>{k+1}</i>{html.escape(h)}</h2>'
                 f'<div class="kv"><b>무슨 일?</b><span>{fmt(a)}</span><b>왜 반응?</b><span>{fmt(b)}</span><b>초보 체크</b><span>{fmt(c)}</span></div></div>'
                 for k, (h, a, b, c) in enumerate(DEEP))
     return (f'<section class="card" id="c4">{head(4, "오늘 이슈, ==한 걸음 더==", "뉴스 한 줄 뒤에 있는 ‘왜’를 따라가 봅니다.")}{t}'
@@ -230,7 +244,7 @@ def c3():
 
 
 def c4():
-    b = "".join(f'<div class="ba"><div class="nn">{k+1:02d}</div><h3>{html.escape(h)}</h3><p>{fmt(p)}</p></div>' for k, (h, p) in enumerate(BASICS))
+    b = "".join(f'<div class="ba" style="--c:{CYCLE[k]}"><div class="nn">{k+1:02d}</div><h3>{html.escape(h)}</h3><p>{fmt(p)}</p></div>' for k, (h, p) in enumerate(BASICS))
     return (f'<section class="card" id="c5">{head(5, "처음부터 알아야 할 ==기본기==", "시장 노트를 읽기 전에 깔아 두면 좋은 여섯 가지.")}'
             f'<div class="bas">{b}</div><div class="close">{fmt(CLOSING)}</div>{foot(html.escape(NOTE))}</section>')
 
